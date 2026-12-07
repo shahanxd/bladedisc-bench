@@ -43,7 +43,7 @@ for f in glob.glob("dump_dir/**/*", recursive=True):
         print(f"  Copied: {os.path.basename(f)}  ({os.path.getsize(dest)//1024} KB)")
 
 # Quick post-fusion metric from the log
-log = next(glob.glob(os.path.join(out_dir, "bd2L_mhlo_compile*.log")), None)
+log = next(iter(glob.glob(os.path.join(out_dir, "bd2L_mhlo_compile*.log"))), None)
 if log:
     count = sum(1 for line in open(log) if "ral_kernel_launch" in line)
     print(f"\nPost-fusion GPU kernel launches (ral_kernel_launch in LLVM IR): {count}")

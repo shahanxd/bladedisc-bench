@@ -7,12 +7,12 @@ for an identical BERT-like transformer model.
 
 ```
 scripts/
-  model_def.py            — shared model (2-layer, hidden=64, BERT-like structure)
-  1_dump_torch_mlir.py    — generates stablehlo MLIR via Torch-MLIR
-  2_dump_bladedisc.py     — generates mhlo MLIR via BladeDISC
+  model_def.py            - shared model (2-layer, hidden=64, BERT-like structure)
+  1_dump_torch_mlir.py    - generates stablehlo MLIR via Torch-MLIR
+  2_dump_bladedisc.py     - generates mhlo MLIR via BladeDISC
 output/
-  torch_mlir_stablehlo_dynamic_2L.mlir   — Torch-MLIR output (stablehlo dialect)
-  bd2L_dump.*.pretty.mlir                — BladeDISC output (mhlo dialect)
+  torch_mlir_stablehlo_dynamic_2L.mlir   - Torch-MLIR output (stablehlo dialect)
+  bladedisc_mlir_mhlo.mlir               - BladeDISC output (mhlo dialect); the script writes it as bd2L_dump.*.pretty.mlir
 ```
 
 ## How to Run
