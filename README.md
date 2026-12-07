@@ -8,8 +8,9 @@ the cleaned-up reproduction (with the DVM paper next to it) lives in [ml-compile
 
 - **`tests/`**: small experiments, each run in eager pytorch and through BladeDISC.
   - `ex1_*`: a chain of ~10 elementwise + reduction ops (layernorm + gelu + residual written out by hand) across 8 different shapes. eager launches a kernel per op, BladeDISC should fuse it into 1-2 and not recompile per shape.
-  - `ex2_*`: matmul-heavy, where fusion has less to give.
-  - `ex3_*`: getting it running at all, on pytorch 2.0.1 vs latest.
+  - `ex1_pt_diagnostics.py`: the same chain through `torch.compile` with dynamo logging on, to see why it kept recompiling.
+  - `ex2_*`: the control case. one big `torch.mm`, which is already cuBLAS, so there's nothing to fuse and BladeDISC shouldn't help.
+  - `ex3_*`: the shape sweep that finally ran clean, on BladeDISC (pytorch 2.0.1) and on latest pytorch.
   - `start_bladedisc.sh` / `start_latest_pytorch.sh`: the docker containers i ran them in.
 - **`ir_comparison/`**: the same tiny BERT-ish model lowered through Torch-MLIR (stablehlo) and BladeDISC (mhlo), so the two IRs can be compared side by side. it has its own [README](ir_comparison/README.md).
 - **`BladeDISC-main/`**: the BladeDISC source, vendored so i could annotate it. my comments are in `tao_compiler/mlir/disc/transforms/lhlo_fusion.cc`, mostly around how the `FusionPlan` gets built.
